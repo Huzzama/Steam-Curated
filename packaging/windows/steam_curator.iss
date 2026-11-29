@@ -10,7 +10,7 @@
 
 #define AppName      "Steam Curator"
 #ifndef AppVersion
-  #define AppVersion "2.0.0"
+  #define AppVersion "2.0.1"
 #endif
 #define AppPublisher "PimpMySteam"
 #define AppURL       "https://pimpmysteam.com"

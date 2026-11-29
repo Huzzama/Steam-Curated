@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1] — 2026-11-29
+
+- **Colour themes**: Settings → Theme, with 15 presets (Violet Night, Cyberpunk,
+  Forest, Ocean, Sakura, Noir, Daylight, Paper…) or your own accent and
+  background, with a preview. Shared with Steam Shelf and Steam Grunge Editor:
+  pick it once, all three change (after a restart; there's a button for it).
+- MIT license; TRADEMARKS.md (the PimpMySteam names and logos are not covered).
+
 ## [2.0.0] — 2026-09-29
 
 First packaged release of the rebuilt app (2.0, 2.1 and 2.2 below were never
