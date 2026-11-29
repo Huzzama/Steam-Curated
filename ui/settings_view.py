@@ -146,6 +146,7 @@ class SettingsView(QWidget):
         self._build_wishlist_sync()
         self._build_drive()
         self._build_preferences()
+        self._build_theme()
         self._build_price_tracking()
         self._build_discord_alerts()
         self._build_api_keys()
@@ -274,6 +275,16 @@ class SettingsView(QWidget):
         desc = self._tl("settings.compare_regions_desc", "muted", wrap=True)
         desc.setContentsMargins(LABEL_WIDTH + SP["md"], 0, 0, 0)
         card.body.addWidget(desc)
+
+    # 4b ─ theme (shared with Steam Shelf and Grunge Editor)
+    def _build_theme(self) -> None:
+        from ui import theme as _theme
+        from ui.theme_picker import ThemePicker, title as theme_title
+        lang = i18n.current_locale()
+        self._col.addWidget(SubHeader(theme_title(lang)))
+        card = Card(padding=SP["lg"], spacing=SP["md"])
+        card.body.addWidget(ThemePicker(lang, _theme.CLASSIC_C))
+        self._col.addWidget(card)
 
     # 4c ─ Discord alerts (checked and sent by pimpmysteam.com)
     def _build_discord_alerts(self) -> None:
