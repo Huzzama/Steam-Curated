@@ -283,7 +283,7 @@ class SettingsView(QWidget):
         lang = i18n.current_locale()
         self._col.addWidget(SubHeader(theme_title(lang)))
         card = Card(padding=SP["lg"], spacing=SP["md"])
-        card.body.addWidget(ThemePicker(lang, _theme.CLASSIC_C))
+        card.body.addWidget(ThemePicker(lang, _theme.CLASSIC_C, skeleton="curator"))
         self._col.addWidget(card)
 
     # 4c ─ Discord alerts (checked and sent by pimpmysteam.com)
