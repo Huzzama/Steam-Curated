@@ -10,6 +10,49 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    """Tests never go online. Views start background fetches (Steam prices, updates); with
+    the network they could still be running when pytest exits, and a thread touching Qt
+    objects during interpreter shutdown crashed the run (segfault after "75 passed")."""
+    import socket
+
+    def offline(*_a, **_k):
+        raise OSError("network is disabled in tests")
+    monkeypatch.setattr(socket.socket, "connect", offline)
+    monkeypatch.setattr(socket, "create_connection", offline)
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Let background work finish and close the windows tests left open."""
+    import threading
+    import time
+    session.config._final_status = int(exitstatus)
+    deadline = time.monotonic() + 15
+    for t in threading.enumerate():
+        if t is not threading.main_thread():
+            t.join(max(0.0, deadline - time.monotonic()))
+    try:
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance()
+        if app is not None:
+            for w in app.topLevelWidgets():
+                w.close()
+                w.deleteLater()
+            app.processEvents()
+    except Exception:            # noqa: BLE001 — teardown must not fail the run
+        pass
+
+
+def pytest_unconfigure(config):
+    """Leave without Python's shutdown: PySide6 can crash while destroying Qt objects at
+    interpreter exit (segfault/abort after every test passed). The exit code is pytest's."""
+    if hasattr(config, "_final_status"):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(config._final_status)
+
+
 @pytest.fixture()
 def data_dir(tmp_path, monkeypatch):
     """Point every repository/settings file at a temp folder."""
